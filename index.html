@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StroyMarket — XPOL OFFICIAL</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+    <style>
+        :root {
+            --bg: #060b14;
+            --bg-card: rgba(0, 180, 255, 0.04);
+            --border: rgba(0, 200, 255, 0.08);
+            --border-hover: rgba(0, 220, 255, 0.4);
+            --text: #d0e8ff;
+            --text-secondary: #7ba7c9;
+            --text-heading: #ffffff;
+            --accent: #00b4d8;
+            --accent-hover: #00d4ff;
+            --accent-glow: rgba(0, 200, 255, 0.5);
+            --gradient: linear-gradient(135deg, #00b4d8, #0096c7, #00d4ff);
+            --gradient-card: linear-gradient(145deg, rgba(0, 180, 255, 0.08), rgba(0, 100, 180, 0.03));
+            --badge-bg: rgba(0, 200, 255, 0.12);
+            --footer-text: #4a7a9e;
+            --slider-track: #1a2a3a;
+            --slider-fill: #00b4d8;
+            --btn-glow: 0 0 25px rgba(0, 200, 255, 0.3);
+            --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        [data-theme="light"] {
+            --bg: #e8f4fd;
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --border: rgba(0, 150, 200, 0.12);
+            --border-hover: rgba(0, 180, 220, 0.5);
+            --text: #0d2b45;
+            --text-secondary: #3d6d8e;
+            --text-heading: #003d5c;
+            --accent: #0077b6;
+            --accent-hover: #0096d6;
+            --accent-glow: rgba(0, 120, 200, 0.3);
+            --gradient: linear-gradient(135deg, #0077b6, #0096c7, #00b4d8);
+            --gradient-card: linear-gradient(145deg, rgba(0, 150, 200, 0.06), rgba(255, 255, 255, 0.9));
+            --badge-bg: rgba(0, 150, 200, 0.1);
+            --footer-text: #5a8aaa;
+            --slider-track: #cce5f5;
+            --slider-fill: #0077b6;
+            --btn-glow: 0 0 20px rgba(0, 150, 200, 0.2);
+            --card-shadow: 0 10px 40px rgba(0, 100, 150, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 200, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 200, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+            animation: gridMove 20s linear infinite;
+        }
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 60px 60px; }
+        }
+
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .particle {
+            position: absolute; background: var(--accent); border-radius: 50%;
+            animation: float linear infinite; opacity: 0.2;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+        [data-theme="light"] .particle { opacity: 0.1; }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        .container { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+        .top-controls { position: fixed; top: 20px; right: 20px; z-index: 50; display: flex; gap: 10px; align-items: center; }
+        .ctrl-btn {
+            width: 44px; height: 44px; border-radius: 50%;
+            border: 1px solid var(--border); background: var(--bg-card);
+            color: var(--text); cursor: pointer; font-size: 20px;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease; backdrop-filter: blur(10px);
+            box-shadow: 0 0 15px rgba(0, 180, 220, 0.1);
+        }
+        .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.1); box-shadow: var(--btn-glow); }
+
+        .header { text-align: center; padding: 60px 0 40px; }
+        .logo {
+            font-size: 90px; animation: bounce3d 2s infinite;
+            filter: drop-shadow(0 10px 20px var(--accent-glow));
+        }
+        @keyframes bounce3d {
+            0%, 100% { transform: translateY(0) rotateY(0deg); }
+            25% { transform: translateY(-15px) rotateY(10deg); }
+            75% { transform: translateY(-5px) rotateY(-10deg); }
+        }
+        .header h1 {
+            font-size: 52px; font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin: 10px 0;
+            filter: drop-shadow(0 0 20px var(--accent-glow));
+        }
+        .header .subtitle { font-size: 18px; color: var(--text-secondary); letter-spacing: 6px; text-transform: uppercase; }
+        .author-badge {
+            display: inline-block; margin-top: 20px; padding: 10px 25px;
+            background: var(--badge-bg); border: 1px solid var(--border-hover);
+            border-radius: 50px; color: var(--accent); font-size: 16px; letter-spacing: 1px;
+            backdrop-filter: blur(5px);
+        }
+        .author-name { font-weight: 700; color: var(--accent-hover); }
+
+        .section { margin: 30px 0; }
+        .section-title {
+            font-size: 13px; text-transform: uppercase; letter-spacing: 4px;
+            color: var(--accent); margin-bottom: 20px; padding-left: 15px;
+            border-left: 3px solid var(--accent);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .description-card {
+            background: var(--gradient-card); border: 1px solid var(--border);
+            border-radius: 20px; padding: 30px; backdrop-filter: blur(5px);
+            box-shadow: var(--card-shadow); line-height: 1.8;
+            font-size: 15px; color: var(--text);
+        }
+        .description-card p { margin-bottom: 12px; }
+        .description-card .highlight { color: var(--accent); font-weight: 600; }
+
+        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .cards-grid .card-centered { grid-column: 2; }
+        @media (max-width: 750px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } .cards-grid .card-centered { grid-column: span 1; } }
+        @media (max-width: 500px) { .cards-grid { grid-template-columns: 1fr; } .header h1 { font-size: 36px; } }
+
+        .platforms-row {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px;
+        }
+        @media (max-width: 500px) { .platforms-row { grid-template-columns: 1fr; } }
+
+        .card {
+            background: var(--gradient-card); border: 1px solid var(--border);
+            border-radius: 18px; padding: 28px 22px; text-align: center;
+            transition: all 0.3s ease; backdrop-filter: blur(5px);
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .card:hover::before {
+            opacity: 1;
+        }
+        .card:hover {
+            transform: translateY(-5px) rotateX(2deg);
+            border-color: var(--border-hover);
+            box-shadow: 0 20px 60px rgba(0, 180, 220, 0.15), var(--btn-glow);
+        }
+        .card-icon {
+            font-size: 48px; margin-bottom: 12px;
+            filter: drop-shadow(0 5px 10px rgba(0, 180, 220, 0.4));
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .card:nth-child(2) .card-icon { animation-delay: 0.2s; }
+        .card:nth-child(3) .card-icon { animation-delay: 0.4s; }
+        .card:nth-child(4) .card-icon { animation-delay: 0.6s; }
+        .card:nth-child(5) .card-icon { animation-delay: 0.8s; }
+        .card:nth-child(6) .card-icon { animation-delay: 1.0s; }
+        .card:nth-child(7) .card-icon { animation-delay: 1.2s; }
+        .card:nth-child(8) .card-icon { animation-delay: 1.4s; }
+        .card:nth-child(9) .card-icon { animation-delay: 1.6s; }
+        .card h3 { font-size: 18px; margin-bottom: 6px; color: var(--text-heading); }
+        .card p { color: var(--text-secondary); font-size: 13px; margin-bottom: 14px; line-height: 1.5; }
+        .card .badge { 
+            display: inline-block; 
+            padding: 4px 10px; 
+            background: var(--badge-bg); 
+            border-radius: 20px; 
+            font-size: 11px; 
+            color: var(--accent); 
+            margin: 2px;
+            font-weight: 600;
+        }
+        .card .badge.featured {
+            background: var(--gradient);
+            color: white;
+            font-size: 12px;
+            padding: 6px 14px;
+            box-shadow: 0 0 15px var(--accent-glow);
+            animation: badgePulse 2s infinite;
+        }
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 14px 30px; border-radius: 50px; font-size: 15px; font-weight: 700;
+            text-decoration: none; cursor: pointer; transition: all 0.3s ease; border: none;
+            letter-spacing: 0.5px; min-width: 160px;
+            position: relative; overflow: hidden;
+        }
+        .btn::after {
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg); transition: all 0.5s ease;
+        }
+        .btn:hover::after { left: 100%; }
+        .btn-primary { background: var(--gradient); color: #fff; box-shadow: var(--btn-glow); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 40px var(--accent-glow); }
+        .btn-vk { background: #0077ff; color: #fff; box-shadow: 0 0 15px rgba(0, 119, 255, 0.3); }
+        .btn-vk:hover { background: #3399ff; box-shadow: 0 0 25px rgba(0, 119, 255, 0.5); }
+        .btn-tg { background: #0088cc; color: #fff; box-shadow: 0 0 15px rgba(0, 136, 204, 0.3); }
+        .btn-tg:hover { background: #00a8e8; box-shadow: 0 0 25px rgba(0, 136, 204, 0.5); }
+        .btn-gh { background: #1a1a2e; color: #fff; border: 1px solid rgba(0, 200, 255, 0.3); box-shadow: 0 0 15px rgba(0, 180, 220, 0.2); }
+        .btn-gh:hover { background: #2a2a4e; box-shadow: 0 0 25px rgba(0, 200, 255, 0.4); }
+        .btn-outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+        .btn-outline:hover { background: rgba(0, 200, 255, 0.1); box-shadow: var(--btn-glow); }
+        .btn-icon { font-size: 20px; filter: drop-shadow(0 0 5px var(--accent-glow)); }
+        .btn-center { display: flex; justify-content: center; margin-top: 20px; }
+
+        .download-section { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 650px) { .download-section { grid-template-columns: 1fr; } }
+        .download-card {
+            background: var(--gradient-card); border: 1px solid var(--border);
+            border-radius: 20px; padding: 35px 25px; text-align: center; transition: all 0.3s ease;
+            backdrop-filter: blur(5px); box-shadow: var(--card-shadow);
+        }
+        .download-card:hover {
+            border-color: var(--border-hover); transform: translateY(-3px);
+            box-shadow: 0 20px 60px rgba(0, 180, 220, 0.15), var(--btn-glow);
+        }
+        .download-card .icon {
+            font-size: 60px;
+            filter: drop-shadow(0 8px 15px rgba(0, 180, 220, 0.5));
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+        .download-card h3 { font-size: 20px; margin: 12px 0 6px; color: var(--text-heading); }
+        .download-card .info { color: var(--text-secondary); font-size: 13px; margin-bottom: 18px; }
+        .download-card .size { color: var(--accent); font-weight: 600; font-size: 13px; }
+
+        .versions-panel { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+        .versions-panel.open { max-height: 1100px; margin-top: 20px; }
+        .versions-list { display: flex; flex-direction: column; gap: 10px; }
+        .version-item {
+            display: flex; align-items: center; justify-content: space-between;
+            background: var(--gradient-card); border: 1px solid var(--border);
+            border-radius: 14px; padding: 14px 20px; transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        .version-item:hover { border-color: var(--border-hover); box-shadow: var(--btn-glow); }
+        .version-num { font-size: 18px; font-weight: 900; color: var(--accent); min-width: 50px; text-shadow: 0 0 10px var(--accent-glow); }
+        .version-desc { flex: 1; padding: 0 20px; color: var(--text); font-size: 14px; }
+        .version-date { color: var(--text-secondary); font-size: 12px; white-space: nowrap; }
+
+        .social-links { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+
+        .footer { text-align: center; padding: 50px 0 30px; color: var(--footer-text); font-size: 14px; }
+        .footer .copyright { font-weight: 600; color: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="top-controls">
+        <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" title="Сменить тему">🌙</button>
+    </div>
+
+    <div class="container">
+
+        <header class="header">
+            <div class="logo">🏗️</div>
+            <h1>StroyMarket</h1>
+            <p class="subtitle">Строительный магазин • Мобильная и десктопная версия</p>
+            <div class="author-badge">
+                Разработчик: <span class="author-name">XPOL OFFICIAL</span>
+            </div>
+        </header>
+
+        <div class="section">
+            <h2 class="section-title">Описание</h2>
+            <div class="description-card">
+                <p><span class="highlight">StroyMarket</span> — это удобное приложение для учёта продаж в строительном магазине, созданное для магазинов, складов и частных предпринимателей.</p>
+                <p>Приложение позволяет <span class="highlight">добавлять, редактировать и удалять</span> продажи с полной информацией: товар, категория, продавец, количество, цена, статус оплаты и способ оплаты.</p>
+                <p>Все данные сохраняются в <span class="highlight">SQLite базу данных</span> с возможностью экспорта отчётов в <span class="highlight">Excel-файл (.xlsx)</span>. Встроенная аналитика показывает статистику по категориям, продавцам и товарам.</p>
+                <p>Доступно на <span class="highlight">Android</span> (Flutter, Dart, Material Design) и <span class="highlight">Windows</span> (Python, Tkinter). Поддержка тёмной и светлой тем, поиск, фильтрация, 5 типов отчётов.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Скачать приложение</h2>
+            <div class="download-section">
+                <div class="download-card">
+                    <div class="icon">📱</div>
+                    <h3>StroyMarket (Android)</h3>
+                    <p class="info">Мобильное приложение на Flutter<br>Dart • Material Design</p>
+                    <p class="size">~20 MB • Android 5.0+</p>
+                    <br>
+                    <a href="./files/StroyMarket.apk" class="btn btn-primary" download>
+                        <span class="btn-icon">⬇</span> Скачать APK
+                    </a>
+                </div>
+                <div class="download-card">
+                    <div class="icon">💻</div>
+                    <h3>StroyMarket (Windows)</h3>
+                    <p class="info">Десктопное приложение на Python<br>Tkinter • SQLite</p>
+                    <p class="size">~15 MB • Windows 10/11</p>
+                    <br>
+                    <a href="./files/StroyMarket.zip" class="btn btn-primary" download>
+                        <span class="btn-icon">⬇</span> Скачать ZIP
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Возможности приложения</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"></div>
+                    <h3>Учёт продаж</h3>
+                    <p>Товар, категория, продавец, количество, цена, оплата</p>
+                    <span class="badge featured">🔥 ТОП</span>
+                    <span class="badge">Полный учёт</span>
+                    <span class="badge">9 полей</span>
+                </div>
+                <div class="card"><div class="card-icon">📊</div><h3>5 отчётов</h3><p>Аналитика по категориям, продавцам, товарам, оплате</p><span class="badge">Экспорт</span><span class="badge">Excel</span></div>
+                <div class="card"><div class="card-icon">🌙</div><h3>Две темы</h3><p>Тёмная и светлая тема в один клик</p><span class="badge">UI/UX</span></div>
+                <div class="card"><div class="card-icon">🔍</div><h3>Поиск</h3><p>Быстрый поиск по товарам, продавцам, категориям</p><span class="badge">Search</span></div>
+                <div class="card">
+                    <div class="card-icon"></div>
+                    <h3>Роли</h3>
+                    <p>Администратор и пользователь с разными правами</p>
+                    <span class="badge featured">👑 Админ</span>
+                    <span class="badge">👤 Пользователь</span>
+                    <span class="badge">Security</span>
+                </div>
+                <div class="card"><div class="card-icon">💾</div><h3>База данных</h3><p>SQLite с автосохранением всех данных</p><span class="badge">Database</span></div>
+                <div class="card"><div class="card-icon">📅</div><h3>Фильтр по датам</h3><p>Выбор периода для отчётов и аналитики</p><span class="badge">Filter</span></div>
+                <div class="card"><div class="card-icon">📤</div><h3>Экспорт в Excel</h3><p>Выгрузка отчётов в .xlsx с одного клика</p><span class="badge">Export</span></div>
+                <div class="card"><div class="card-icon">📱</div><h3>Адаптивность</h3><p>Работает на телефонах, планшетах и ПК</p><span class="badge">Responsive</span></div>
+            </div>
+            <div class="platforms-row">
+                <div class="card"><div class="card-icon">📱</div><h3>Android</h3><p>Flutter + Dart + Material Design + SQLite</p><span class="badge">APK</span></div>
+                <div class="card"><div class="card-icon">💻</div><h3>Windows</h3><p>Python + Tkinter + SQLite, запуск без установки</p><span class="badge">ZIP</span></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">История версий лендинга</h2>
+            <div class="versions-panel" id="versionsPanel">
+                <div class="versions-list">
+                    <div class="version-item"><span class="version-num">v2.3</span><span class="version-desc">Добавлены стикеры для «Учёт продаж» (ТОП) и «Роли» (Админ/Пользователь)</span><span class="version-date">25.06.2026</span></div>
+                    <div class="version-item"><span class="version-num">v2.2</span><span class="version-desc">Обновлён футер: добавлены права защищены XPOL OFFICIAL</span><span class="version-date">25.06.2026</span></div>
+                    <div class="version-item"><span class="version-num">v2.1</span><span class="version-desc">Обновлена ссылка на ВКонтакте</span><span class="version-date">25.06.2026</span></div>
+                    <div class="version-item"><span class="version-num">v2.0</span><span class="version-desc">Обновлена ссылка на Telegram</span><span class="version-date">25.06.2026</span></div>
+                    <div class="version-item"><span class="version-num">v1.9</span><span class="version-desc">Переименовано в StroyMarket (СтройМаркет). Обновлено описание и иконки</span><span class="version-date">25.06.2026</span></div>
+                    <div class="version-item"><span class="version-num">v1.8</span><span class="version-desc">Обновлена ссылка на GitHub</span><span class="version-date">24.06.2026</span></div>
+                    <div class="version-item"><span class="version-num">v1.7</span><span class="version-desc">Убрана музыка и все связанные элементы</span><span class="version-date">24.06.2026</span></div>
+                    <div class="version-item"><span class="version-num">v1.6</span><span class="version-desc">Слегка отредактирован раздел «Возможности приложения»: иконки платформ (Android и Windows) вынесены в отдельную строку, автосохранение расположено по центру под вторым рядом.</span><span class="version-date">21.06.2026</span></div>
+                    <div class="version-item"><span class="version-num">v1.5</span><span class="version-desc">Добавлен новый раздел «Описание» с подробной информацией о приложении.</span><span class="version-date">20.06.2026</span></div>
+                    <div class="version-item"><span class="version-num">v1.4</span><span class="version-desc">Переработан дизайн: добавлены анимации иконок характеристик, цвета изменены на более мягкие.</span><span class="version-date">20.06.2026</span></div>
+                    <div class="version-item"><span class="version-num">v1.3</span><span class="version-desc">Приложение переименовано в SkovUchet. Обновлён APK.</span><span class="version-date">19.06.2026</span></div>
+                    <div class="version-item"><span class="version-num">v1.2</span><span class="version-desc">Обновлена музыка. Добавлена ссылка на Telegram. GitHub вынесен в отдельный раздел.</span><span class="version-date">19.06.2026</span></div>
+                    <div class="version-item"><span class="version-num">v1.1</span><span class="version-desc">Добавлены настройки музыки: проигрывание сначала и ползунок громкости</span><span class="version-date">18.06.2026</span></div>
+                    <div class="version-item"><span class="version-num">v1.0</span><span class="version-desc">Добавлен раздел версий лендинга, ссылки стилизованы под полноценные кнопки</span><span class="version-date">18.06.2026</span></div>
+                    <div class="version-item"><span class="version-num">v0.9</span><span class="version-desc">Первая версия лендинга</span><span class="version-date">16.06.2026</span></div>
+                </div>
+            </div>
+            <div class="btn-center">
+                <button class="btn btn-outline" id="versionsBtn" onclick="toggleVersions()">📋 Показать историю версий</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Связаться с разработчиком</h2>
+            <div class="social-links">
+                <a href="https://vk.com/xpol_official" target="_blank" class="btn btn-vk"><span class="btn-icon">💬</span> ВКонтакте</a>
+                <a href="https://t.me/XPOl_007" target="_blank" class="btn btn-tg"><span class="btn-icon">✈️</span> Telegram</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Посмотреть другие работы</h2>
+            <div class="social-links">
+                <a href="https://github.com/XPOLOFFICIAL/---" target="_blank" class="btn btn-gh"><span class="btn-icon">🐙</span> GitHub</a>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>© 2026 <span class="copyright">XPOL OFFICIAL</span>. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script>
+        const pc = document.getElementById('particles');
+        for (let i = 0; i < 40; i++) {
+            const p = document.createElement('div'); p.className = 'particle';
+            const s = Math.random() * 6 + 2;
+            p.style.width = s + 'px'; p.style.height = s + 'px';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = Math.random() * 12 + 8 + 's';
+            p.style.animationDelay = Math.random() * 10 + 's';
+            pc.appendChild(p);
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const btn = document.getElementById('themeBtn');
+            if (html.getAttribute('data-theme') === 'light') {
+                html.removeAttribute('data-theme'); btn.textContent = '🌙';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                html.setAttribute('data-theme', 'light'); btn.textContent = '☀️';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.getElementById('themeBtn').textContent = '☀️';
+        }
+
+        function toggleVersions() {
+            const panel = document.getElementById('versionsPanel');
+            const btn = document.getElementById('versionsBtn');
+            panel.classList.toggle('open');
+            btn.textContent = panel.classList.contains('open') ? '📋 Скрыть историю версий' : '📋 Показать историю версий';
+        }
+    </script>
+
+</body>
+</html>
